@@ -143,12 +143,12 @@ def filter_movements(
     return filtered
 
 
-def ensure_chronological_order(movements: list[FinancialMovement]) -> list[FinancialMovement]:
+def sort_chronologically(movements: list[FinancialMovement]) -> list[FinancialMovement]:
     return sorted(movements, key=lambda item: item.create_date)
 
 
 def build_metrics_facets(movements: list[FinancialMovement]) -> MetricsFacets:
-    ordered = ensure_chronological_order(movements)
+    ordered = sort_chronologically(movements)
     return MetricsFacets(
         operation_types=sorted({item.operation_type for item in ordered}),
         business_types=sorted({item.business_type for item in ordered}),
@@ -256,7 +256,7 @@ def get_metrics(
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
     )
-    return ensure_chronological_order(filtered)
+    return sort_chronologically(filtered)
 
 
 @router.get("/api/metrics/facets", response_model=MetricsFacets)
@@ -372,7 +372,7 @@ def get_b2b_metrics(
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
     )
-    return ensure_chronological_order(filtered)
+    return sort_chronologically(filtered)
 
 
 @router.get("/api/metrics/b2c", response_model=list[FinancialMovement])
@@ -388,4 +388,4 @@ def get_b2c_metrics(
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
     )
-    return ensure_chronological_order(filtered)
+    return sort_chronologically(filtered)

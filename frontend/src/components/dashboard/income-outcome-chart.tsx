@@ -3,6 +3,13 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { type MonthlyDataPoint } from '@/lib/financial-types'
 import { formatCurrency } from '@/lib/financial-utils'
 import {
+  CHART_INCOME_OUTCOME_TITLE,
+  CHART_INCOME_OUTCOME_DESC,
+  CHART_INCOME_NAME,
+  CHART_OUTCOME_NAME,
+  CHART_NO_DATA,
+} from '@/lib/constants'
+import {
   LineChart,
   Line,
   XAxis,
@@ -66,13 +73,13 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
   return (
     <Card className="border-border/60">
       <CardHeader className="pb-4">
-        <CardTitle className="text-base font-semibold">Income vs. Outcome</CardTitle>
-        <CardDescription>Monthly revenue and expenditure evolution</CardDescription>
+        <CardTitle className="text-base font-semibold">{CHART_INCOME_OUTCOME_TITLE}</CardTitle>
+        <CardDescription>{CHART_INCOME_OUTCOME_DESC}</CardDescription>
       </CardHeader>
       <CardContent>
         {!hasData ? (
           <div className="flex h-[280px] items-center justify-center text-muted-foreground text-sm">
-            No data available to display
+            {CHART_NO_DATA}
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={280}>
@@ -100,7 +107,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
               <Line
                 type="monotone"
                 dataKey="income"
-                name="income"
+                name={CHART_INCOME_NAME}
                 stroke="var(--chart-income)"
                 strokeWidth={2}
                 dot={{ r: 3, fill: 'var(--chart-income)', strokeWidth: 0 }}
@@ -109,7 +116,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
               <Line
                 type="monotone"
                 dataKey="outcome"
-                name="outcome"
+                name={CHART_OUTCOME_NAME}
                 stroke="var(--chart-outcome)"
                 strokeWidth={2}
                 dot={{ r: 3, fill: 'var(--chart-outcome)', strokeWidth: 0 }}

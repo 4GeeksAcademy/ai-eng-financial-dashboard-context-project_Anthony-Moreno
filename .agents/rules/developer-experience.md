@@ -67,14 +67,19 @@ httpx
 
 ---
 
-## R-DX-05: Activar `strict: true` en la configuración de TypeScript
+## R-DX-05: Activar `strict: true` en todas las configuraciones de TypeScript
 
-**Alcance:** `frontend/tsconfig.app.json`
+**Alcance:** `frontend/tsconfig.app.json`, `frontend/tsconfig.node.json`
 
-**Justificación:** El `tsconfig.app.json` ([`frontend/tsconfig.app.json`](../frontend/tsconfig.app.json)) tiene varias reglas de linting activadas (`noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`) pero **no incluye `"strict": true`**. Esto significa que `strictNullChecks`, `noImplicitAny` y `strictFunctionTypes` están desactivadas. Sin `strict: true`, el tipo `any` se infiere en más lugares y se pierden las ventajas de TypeScript.
+**Justificación:** El `tsconfig.app.json` ([`frontend/tsconfig.app.json`](../frontend/tsconfig.app.json)) tiene varias reglas de linting activadas (`noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`) pero **no incluye `"strict": true`**. Esto significa que `strictNullChecks`, `noImplicitAny` y `strictFunctionTypes` están desactivadas. Sin `strict: true`, el tipo `any` se infiere en más lugares y se pierden las ventajas de TypeScript. Lo mismo aplica a `tsconfig.node.json`.
 
 **Guía:**
-- ✅ Activar `"strict": true` en `compilerOptions` de `tsconfig.app.json`.
-- ✅ Corregir los errores que aparezcan al activarlo (manejo explícito de `null`/`undefined`, tipos de retorno de funciones).
+- ✅ Activar `"strict": true` en `compilerOptions` de **todos** los archivos `tsconfig.*.json` dentro de `frontend/` (app y node).
+- ✅ Después de activarlo, ejecutar `npx tsc --noEmit` desde la raíz del frontend para identificar errores.
+- ✅ Los errores típicos al activar `strict: true` son:
+  - Rutas de import rotas después de mover archivos (ej. `./financial-types` → `@/lib/financial-types`).
+  - Variables que pueden ser `null`/`undefined` y requieren guards.
+  - Parámetros de función sin tipo explícito (`noImplicitAny`).
 - ✅ No desactivar reglas estrictas individualmente a menos que sea estrictamente necesario y esté documentado.
 - ❌ No añadir nuevo código TypeScript sin `strict: true`, ya que esto permitiría errores silenciosos de tipos.
+- ❌ No asumir que solo `tsconfig.app.json` necesita strict — todos los `tsconfig.*.json` deben tenerlo.

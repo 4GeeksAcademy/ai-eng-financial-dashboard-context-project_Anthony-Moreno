@@ -2,6 +2,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Skeleton } from '@/components/ui/skeleton'
 import { type MonthlyDataPoint } from '@/lib/financial-types'
 import {
+  CHART_PROFIT_TITLE,
+  CHART_PROFIT_DESC,
+  CHART_PROFIT_TOOLTIP_LABEL,
+  CHART_NO_DATA,
+} from '@/lib/constants'
+import {
   LineChart,
   Line,
   XAxis,
@@ -40,7 +46,7 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
           className="inline-block h-2 w-2 rounded-full"
           style={{ backgroundColor: 'var(--chart-profit)' }}
         />
-        <span className="text-muted-foreground">Profit margin:</span>
+        <span className="text-muted-foreground">{CHART_PROFIT_TOOLTIP_LABEL}</span>
         <span className="font-medium text-foreground ml-auto pl-4">{value.toFixed(1)}%</span>
       </div>
     </div>
@@ -67,13 +73,13 @@ export function ProfitPercentChart({ data, loading }: ProfitPercentChartProps) {
   return (
     <Card className="border-border/60">
       <CardHeader className="pb-4">
-        <CardTitle className="text-base font-semibold">Profit Margin %</CardTitle>
-        <CardDescription>Monthly profit as a percentage of total income</CardDescription>
+        <CardTitle className="text-base font-semibold">{CHART_PROFIT_TITLE}</CardTitle>
+        <CardDescription>{CHART_PROFIT_DESC}</CardDescription>
       </CardHeader>
       <CardContent>
         {!hasData ? (
           <div className="flex h-[280px] items-center justify-center text-muted-foreground text-sm">
-            No data available to display
+            {CHART_NO_DATA}
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={280}>
